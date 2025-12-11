@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes API Demo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>📝 Notes API</h1>
+        <p>Это демо-страница для тестирования API заметок.</p>
+        <p>Используйте инструменты вроде Postman или curl для отправки запросов:</p>
+        
+        <div class="endpoints">
+            <h2>Доступные эндпоинты:</h2>
+            <ul>
+                <li><code>GET /api/notes</code> — все заметки</li>
+                <li><code>GET /api/notes?title=покупки</code> — фильтр по заголовку</li>
+                <li><code>GET /api/notes/1</code> — заметка с ID=1</li>
+                <li><code>POST /api/notes</code> — создать заметку (JSON: title, content)</li>
+                <li><code>PUT /api/notes/1</code> — обновить заметку</li>
+                <li><code>DELETE /api/notes/1</code> — удалить заметку</li>
+            </ul>
+        </div>
+        
+        <button id="testGetAll">Протестировать GET /api/notes</button>
+        <pre id="output"></pre>
+    </div>
+    
+    <script>
+        document.getElementById('testGetAll').addEventListener('click', async () => {
+            const response = await fetch('/api/notes');
+            const data = await response.json();
+            document.getElementById('output').textContent = JSON.stringify(data, null, 2);
+        });
+    </script>
+</body>
+</html>
